@@ -14,10 +14,15 @@ import urllib.request
 from typing import Any
 
 BASE_URL = "https://api.stripe.com/v1"
-KEYCHAIN_PATH = os.path.expanduser("~/Library/Keychains/zephyr.keychain-db")
-KEYCHAIN_SERVICE = "openclaw/stripe/secret_key"
-KEYCHAIN_ACCOUNT = "gateway"
+# Auth: set STRIPE_SECRET_KEY env var, or configure macOS keychain lookup
+# via STRIPE_KEYCHAIN_PATH, STRIPE_KEYCHAIN_SERVICE, STRIPE_KEYCHAIN_ACCOUNT.
 ENV_KEY = "STRIPE_SECRET_KEY"
+KEYCHAIN_PATH = os.environ.get(
+    "STRIPE_KEYCHAIN_PATH",
+    os.path.expanduser("~/Library/Keychains/login.keychain-db"),
+)
+KEYCHAIN_SERVICE = os.environ.get("STRIPE_KEYCHAIN_SERVICE", "stripe/secret_key")
+KEYCHAIN_ACCOUNT = os.environ.get("STRIPE_KEYCHAIN_ACCOUNT", "default")
 
 
 def _is_tty() -> bool:

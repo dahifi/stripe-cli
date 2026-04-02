@@ -25,7 +25,19 @@ Set your Stripe secret key via environment variable:
 export STRIPE_SECRET_KEY=sk_live_...
 ```
 
-Or store it in macOS keychain (default: `zephyr.keychain-db`, service `openclaw/stripe/secret_key`, account `gateway`). Env var takes precedence.
+Or store it in macOS keychain (optional — env var takes precedence):
+
+```bash
+security add-generic-password -s "stripe/secret_key" -a "default" -w "sk_live_..." ~/Library/Keychains/login.keychain-db
+```
+
+Customize keychain lookup via env vars:
+
+```bash
+export STRIPE_KEYCHAIN_PATH=~/Library/Keychains/login.keychain-db
+export STRIPE_KEYCHAIN_SERVICE=stripe/secret_key
+export STRIPE_KEYCHAIN_ACCOUNT=default
+```
 
 ## Usage
 
@@ -86,13 +98,13 @@ Errors return structured JSON:
 
 ## Keychain Customization
 
-Edit the constants at the top of `stripe-cli.py` to point at a different keychain:
+All keychain settings are configurable via environment variables — no need to edit the script:
 
-```python
-KEYCHAIN = os.path.expanduser("~/Library/Keychains/your.keychain-db")
-KEYCHAIN_SERVICE = "your/stripe/key"
-KEYCHAIN_ACCOUNT = "your-account"
-```
+| Env Var | Default |
+|---------|--------|
+| `STRIPE_KEYCHAIN_PATH` | `~/Library/Keychains/login.keychain-db` |
+| `STRIPE_KEYCHAIN_SERVICE` | `stripe/secret_key` |
+| `STRIPE_KEYCHAIN_ACCOUNT` | `default` |
 
 ## License
 
